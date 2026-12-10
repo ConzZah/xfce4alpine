@@ -20,6 +20,8 @@ gnome-disk-utility e2fsprogs-extra udisks2
 doas apk add pipewire pipewire-tools pipewire-pulse pipewire-alsa pipewire-jack wireplumber xfce4-pulseaudio-plugin pavucontrol
 doas addgroup "$USER" audio
 doas addgroup "$USER" video
+
+## add openrc runlevels
 mkdir -p "/home/$USER/.config/rc/runlevels/xorg"
 rc-update -U add pipewire xorg
 rc-update -U add pipewire-pulse xorg
@@ -28,12 +30,20 @@ rc-update -U add pipewire wayland
 rc-update -U add pipewire-pulse wayland
 
 ## write start_audio_services.sh to /home/$USER/.config
-printf '%s\n' '## set $XDG_RUNTIME_DIR manually
+printf '\n%s\n' '## set $XDG_RUNTIME_DIR manually
 if [ -z "$XDG_RUNTIME_DIR" ]; then
         XDG_RUNTIME_DIR="/tmp/$(id -u)-runtime-dir"
         mkdir -pm 0700 "$XDG_RUNTIME_DIR"
         export XDG_RUNTIME_DIR
 fi
+
+## add openrc runlevels
+mkdir -p "/home/$USER/.config/rc/runlevels/xorg"
+rc-update -U add pipewire xorg
+rc-update -U add pipewire-pulse xorg
+mkdir -p "/home/$USER/.config/rc/runlevels/wayland"
+rc-update -U add pipewire wayland
+rc-update -U add pipewire-pulse wayland
 
 ## start openrc xorg and wayland user services
 openrc -U xorg
