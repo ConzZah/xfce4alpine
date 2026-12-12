@@ -2,7 +2,7 @@
 
 # get the basics
 doas apk upgrade -U
-doas apk add alpine-conf wget lsblk mount nano ntfs-3g 7zip fastfetch curl grep sed git openssh sudo man-pages mandoc bash bash-completion bash-doc python3 w3m w3m-image w3m-doc xz shadow
+doas apk add alpine-conf wget lsblk mount nano ntfs-3g 7zip fastfetch curl grep sed git openssh sudo man-pages mandoc bash bash-completion bash-doc util-linux-misc python3 w3m w3m-image w3m-doc xz shadow
 
 # setup flatpak
 doas apk add xdg-desktop-portal-gtk xdg-utils xdg-user-dirs flatpak
@@ -14,7 +14,7 @@ doas rc-update add dbus
 doas setup-devd udev
 doas setup-xorg-base xfce4 lightdm-gtk-greeter xfce4-terminal xfce4-screensaver xfce4-screenshooter xfce-polkit \
 elogind polkit-elogind adw-gtk3 adwaita-xfce-icon-theme adwaita-icon-theme librewolf xarchiver mousepad \
-gnome-disk-utility e2fsprogs-extra udisks2
+gnome-disk-utility e2fsprogs-extra udisks2 gvfs-full
 
 # add audio support and install additional packages:
 doas apk add pipewire pipewire-tools pipewire-pulse pipewire-alsa pipewire-jack wireplumber xfce4-pulseaudio-plugin pavucontrol
